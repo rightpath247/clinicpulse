@@ -16,9 +16,9 @@ type Stack = readonly [left: ScreenIconName, center: ScreenIconName, right: Scre
 const featured: Stack[] = [
   ["finance", "chat", "analytics"],
   ["mail", "finance", "default"],
-  ["tasks", "products", "ecommerce"],
-  ["kanban", "logistics", "profile"],
-  ["signup-split", "mail", "pos"],
+  ["tasks", "patients", "calendar"],
+  ["kanban", "patient-monitoring", "profile"],
+  ["login-branded", "mail", "invoice"],
 ];
 
 function MiniApp({ icon, className }: { icon: ScreenIconName; className: string }) {

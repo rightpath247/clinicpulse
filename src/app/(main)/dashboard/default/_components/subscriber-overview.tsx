@@ -4,12 +4,20 @@ import { Download } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { patients } from "@/data/patients";
 
-import customersData from "./data.json";
 import type { RecentCustomerRow } from "./recent-customers-table/schema";
 import { RecentCustomersTable } from "./recent-customers-table/table";
 
-const customers = customersData as RecentCustomerRow[];
+const patientRows: RecentCustomerRow[] = patients.map((p) => ({
+  id: p.id,
+  name: p.name,
+  email: p.email,
+  plan: p.plan,
+  status: p.status,
+  billing: p.billing,
+  joined: p.joined,
+}));
 
 export function SubscriberOverview() {
   return (
@@ -26,7 +34,7 @@ export function SubscriberOverview() {
       </CardHeader>
 
       <CardContent className="pt-0">
-        <RecentCustomersTable data={customers} />
+        <RecentCustomersTable data={patientRows} />
       </CardContent>
     </Card>
   );
