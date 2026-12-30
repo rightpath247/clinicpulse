@@ -21,8 +21,8 @@ import { ProfileStatusSidebar } from "./_components/profile-status-sidebar";
 import { TimeOffDetails } from "./_components/profile-time-off-details";
 
 export const metadata = createScreenMetadata({
-  title: "Employee Profile with shadcn/ui",
-  description: "Review an employee’s job details and documents, check their leave balance, and see upcoming time off.",
+  title: "My Profile",
+  description: "Review clinician credentials, shift details, documents, and leave balance.",
   canonical: "/dashboard/profile",
 });
 

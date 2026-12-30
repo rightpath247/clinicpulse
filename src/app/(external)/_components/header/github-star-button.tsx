@@ -13,7 +13,7 @@ async function getGitHubStarCount(): Promise<number | null> {
     const response = await fetch(`https://api.github.com/repos${pathname}/stargazers/count`, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "arhamkhnz-studio-admin",
+        "User-Agent": "clinicpulse-dashboard",
         "X-GitHub-Api-Version": "2026-03-10",
       },
       signal: AbortSignal.timeout(5000),

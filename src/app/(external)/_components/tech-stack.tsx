@@ -15,7 +15,7 @@ export function TechStack() {
   return (
     <ul
       id="tech-stack"
-      aria-label="Technologies across Studio Admin editions"
+      aria-label="Technologies powering ClinicPulse"
       className="text-muted-foreground grid grid-cols-2 gap-x-6 gap-y-4 justify-self-center py-10 text-sm font-medium min-[28rem]:grid-cols-3 sm:py-12 md:flex lg:gap-14 lg:text-base"
     >
       {technologies.map(({ name, icon }) => (

@@ -8,8 +8,8 @@ import { ProjectEnvironments } from "./_components/project-environments";
 import "@/styles/flag-icons/flags.css";
 
 export const metadata = createScreenMetadata({
-  title: "Infrastructure Dashboard with shadcn/ui",
-  description: "Compare uptime, response times, and resource usage across staging and production environments.",
+  title: "Clinic Systems",
+  description: "Monitor EHR, lab interfaces, medical devices, uptime, and resource utilization.",
   canonical: "/dashboard/infrastructure",
 });
 

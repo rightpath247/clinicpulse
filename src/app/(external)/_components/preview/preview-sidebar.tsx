@@ -35,7 +35,7 @@ export function PreviewSidebar() {
         <div className="flex items-center gap-2">
           <span className="bg-primary text-primary-foreground hover:bg-primary/90 flex h-8 flex-1 items-center gap-2 rounded-md px-2">
             <PlusCircle className="size-4" />
-            Quick Create
+            New Appointment
           </span>
           <span
             title="Inbox"

@@ -27,7 +27,7 @@ export function LandingHeader() {
           href="#top"
         >
           <AppLogo className="size-5 sm:size-6" />
-          <span className="max-[20rem]:sr-only">Studio Admin</span>
+          <span className="max-[20rem]:sr-only">ClinicPulse</span>
         </a>
         <NavigationMenu
           aria-label="Main"

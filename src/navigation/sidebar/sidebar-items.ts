@@ -1,6 +1,7 @@
 import {
   Activity,
   Banknote,
+  BedDouble,
   Calendar,
   ChartNoAxesCombined,
   CheckSquare,
@@ -14,6 +15,7 @@ import {
   type LucideIcon,
   Mail,
   MessageSquare,
+  Package,
   ReceiptText,
   Server,
   ShieldCheck,
@@ -196,6 +198,18 @@ export const sidebarItems: NavGroup[] = [
         title: "Clinic Systems",
         url: "/dashboard/infrastructure",
         icon: Server,
+      },
+      {
+        id: "beds",
+        title: "Bed Map",
+        url: "/dashboard/beds",
+        icon: BedDouble,
+      },
+      {
+        id: "inventory",
+        title: "Inventory",
+        url: "/dashboard/inventory",
+        icon: Package,
       },
       {
         id: "profile",

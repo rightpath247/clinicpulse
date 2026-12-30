@@ -9,8 +9,8 @@ import { RegisterForm } from "../../_components/register-form";
 import { GoogleButton } from "../../_components/social-auth/google-button";
 
 export const metadata = createScreenMetadata({
-  title: "Branded Signup Page with shadcn/ui",
-  description: "A branded signup page with room to introduce your product and explain how to get started.",
+  title: "Create Account",
+  description: "Request a ClinicPulse staff account for your department and role.",
   canonical: "/auth/v2/register",
 });
 
@@ -19,8 +19,8 @@ export default function RegisterV2() {
     <>
       <div className="mx-auto flex w-full flex-col justify-center space-y-8 sm:w-87.5">
         <div className="space-y-2 text-center">
-          <h1 className="text-3xl font-medium">Create your account</h1>
-          <p className="text-muted-foreground text-sm">Please enter your details to register.</p>
+          <h1 className="text-3xl font-medium">Create staff account</h1>
+          <p className="text-muted-foreground text-sm">Register with your ClinicPulse email to request access.</p>
         </div>
         <div className="space-y-4">
           <GoogleButton className="w-full" />

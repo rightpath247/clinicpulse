@@ -13,10 +13,10 @@ const crmPath = `${dashboardPath}/crm`;
 const questions = [
   {
     id: "license",
-    question: "Is Studio Admin free to use?",
+    question: "Is ClinicPulse free to customize?",
     answer: (
       <>
-        Yes, you can use and modify Studio Admin for personal and commercial projects under the{" "}
+        Yes, ClinicPulse is built on an MIT-licensed dashboard foundation. See the{" "}
         <a href={`${repository}/blob/main/LICENSE`}>MIT License</a>.
       </>
     ),
@@ -30,9 +30,9 @@ const questions = [
   },
   {
     id: "saas",
-    question: "Can I use Studio Admin for a SaaS product?",
+    question: "Can ClinicPulse manage patients, schedules, and billing?",
     answer:
-      "Yes. Studio Admin includes screens for managing users, roles, and invoices. " +
+      "Yes. ClinicPulse includes modules for Patient Registry, Scheduling, Clinical Workspace, Billing / Revenue Cycle, and Clinic Operations. " +
       "You’ll need to connect your own backend, authentication, and billing.",
   },
   {
@@ -87,9 +87,9 @@ const questions = [
   },
   {
     id: "languages",
-    question: "Does Studio Admin support multiple languages and RTL?",
+    question: "Does ClinicPulse support multiple languages and RTL?",
     answer:
-      "Studio Admin ships in English. " +
+      "ClinicPulse ships in English. " +
       "Translations and right-to-left (RTL) layouts aren’t built in, but you can add both to your project.",
   },
   {

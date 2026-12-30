@@ -26,19 +26,9 @@ export function ContactSection() {
           talk
         </SectionHeading>
         <p className="text-muted-foreground leading-relaxed text-balance sm:text-lg">
-          Want to work together?{" "}
-          <a href="mailto:md.arhamkhan09@gmail.com" className={contactLink}>
-            Email me
-          </a>{" "}
-          or{" "}
-          <a href="https://x.com/arhamkhnz" target="_blank" rel="noreferrer" className={contactLink}>
-            reach out on X
-          </a>
-          .
-          <br />
-          For more ways to connect,{" "}
-          <a href="https://arhamkhnz.com/#contact" target="_blank" rel="noreferrer" className={contactLink}>
-            visit my portfolio
+          Need support with ClinicPulse?{" "}
+          <a href="mailto:support@clinicpulse.org" className={contactLink}>
+            Contact clinic support
           </a>
           .
         </p>

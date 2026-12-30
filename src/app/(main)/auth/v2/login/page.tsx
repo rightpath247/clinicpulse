@@ -9,8 +9,8 @@ import { LoginForm } from "../../_components/login-form";
 import { GoogleButton } from "../../_components/social-auth/google-button";
 
 export const metadata = createScreenMetadata({
-  title: "Branded Login Page with shadcn/ui",
-  description: "A branded login page with a side panel for your product name, tagline, and support information.",
+  title: "Sign In",
+  description: "Sign in to ClinicPulse to access patient records, appointments, clinical tools, and billing.",
   canonical: "/auth/v2/login",
 });
 
@@ -19,8 +19,8 @@ export default function LoginV2() {
     <>
       <div className="mx-auto flex w-full flex-col justify-center space-y-8 sm:w-87.5">
         <div className="space-y-2 text-center">
-          <h1 className="text-3xl font-medium">Login to your account</h1>
-          <p className="text-muted-foreground text-sm">Please enter your details to login.</p>
+          <h1 className="text-3xl font-medium">Sign in to ClinicPulse</h1>
+          <p className="text-muted-foreground text-sm">Enter your clinic email and password to continue.</p>
         </div>
         <div className="space-y-4">
           <GoogleButton className="w-full" />

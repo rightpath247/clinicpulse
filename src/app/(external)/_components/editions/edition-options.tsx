@@ -31,19 +31,19 @@ export const editions = [
     id: "base",
     framework: next,
     library: base,
-    repository: "https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui",
+    repository: APP_CONFIG.repository,
   },
   {
     id: "aria",
     framework: next,
     library: aria,
-    repository: "https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria",
+    repository: APP_CONFIG.repository,
   },
   {
     id: "tanstack",
     framework: tanstack,
     library: base,
-    repository: "https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard",
+    repository: APP_CONFIG.repository,
   },
 ];
 

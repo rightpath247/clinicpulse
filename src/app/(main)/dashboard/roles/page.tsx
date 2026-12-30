@@ -4,8 +4,8 @@ import { Roles } from "./_components/roles";
 import { roles } from "./_components/roles-table/data";
 
 export const metadata = createScreenMetadata({
-  title: "Roles and Permissions with shadcn/ui",
-  description: "Compare access levels, identify who owns each role, and see which roles are due for review.",
+  title: "Roles & Permissions",
+  description: "Manage clinic role access across Admin, Doctor, Nurse, Billing, and Front Desk.",
   canonical: "/dashboard/roles",
 });
 
