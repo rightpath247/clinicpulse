@@ -1,5 +1,7 @@
 import { addDays, format } from "date-fns";
 
+import { patients } from "@/data/patients";
+
 export interface InvoiceLineItem {
   id: string;
   description: string;
@@ -53,91 +55,83 @@ export interface InvoiceFormValues {
 
 const today = new Date();
 
+export const invoiceClients: InvoiceToDetails[] = patients.map((patient) => ({
+  id: patient.id,
+  name: patient.name,
+  email: patient.email,
+  addressLines: [patient.address, `Insurance: ${patient.plan}`],
+  taxId: patient.id,
+}));
+
 export const defaultInvoiceValues: InvoiceFormValues = {
-  referenceNumber: "FL-0425",
+  referenceNumber: "STM-48209",
   issuedDate: format(today, "yyyy-MM-dd"),
-  paymentDueDate: format(addDays(today, 14), "yyyy-MM-dd"),
+  paymentDueDate: format(addDays(today, 30), "yyyy-MM-dd"),
   from: {
-    name: "Weblabs Studio",
-    email: "hello@weblabs.studio",
-    phone: "+1-512-555-0184",
-    website: "weblabs.studio",
-    addressLines: ["214 Pixel Avenue", "Austin, TX 78701"],
-    taxId: "WS-1029384756",
-    paymentAccountName: "Mercury Business",
-    routingNumber: "084009519",
-    issuerName: "Arham Khan",
+    name: "ClinicPulse Outpatient Center",
+    email: "billing@clinicpulse.org",
+    phone: "(555) 200-4400",
+    website: "clinicpulse.org",
+    addressLines: ["1400 Health Plaza, Suite 200", "Portland, OR 97205"],
+    taxId: "NPI-1942857301",
+    paymentAccountName: "ClinicPulse Patient Billing",
+    routingNumber: "123000220",
+    issuerName: "Elena Morales, CPC",
   },
-  to: {
-    id: "aiy-cap",
-    name: "AIY Cap",
-    email: "finance@aiycap.com",
-    addressLines: ["One BKC, Bandra Kurla Complex", "Mumbai, Maharashtra 400051"],
-    taxId: "GSTIN-27AAICA9102K1Z7",
-  },
-  taxId: "vat",
+  to: invoiceClients[1] ?? invoiceClients[0],
+  // Stores selected insurance coverage plan tier (rate = % covered by insurance).
+  taxId: "ppo-80",
+  // Stores patient copay paid at check-in (fixed $ or % coinsurance).
   discountType: "fixed",
-  discountValue: 40,
+  discountValue: 35,
   items: [
     {
-      id: "hosting",
-      description: "Cloud hosting services",
+      id: "cpt-99214",
+      description: "CPT 99214 — Established Office Visit (Level 4)",
       quantity: 1,
-      unitPrice: 3500,
+      unitPrice: 210,
     },
     {
-      id: "analytics",
-      description: "Data analytics report",
-      quantity: 2,
-      unitPrice: 750,
+      id: "cpt-93000",
+      description: "CPT 93000 — 12-Lead Electrocardiogram (ECG)",
+      quantity: 1,
+      unitPrice: 125,
     },
     {
-      id: "support",
-      description: "Technical support retainer",
+      id: "cpt-80061",
+      description: "CPT 80061 — Fasting Lipid Panel",
       quantity: 1,
-      unitPrice: 400,
+      unitPrice: 95,
     },
   ],
 };
 
+// Reused as Insurance Coverage options (rate = % covered by payer).
 export const invoiceTaxOptions: InvoiceTaxOption[] = [
   {
-    id: "gst",
-    name: "GST",
-    rate: 18,
+    id: "ppo-80",
+    name: "PPO Coverage",
+    rate: 80,
   },
   {
-    id: "vat",
-    name: "VAT",
-    rate: 12,
+    id: "hmo-85",
+    name: "HMO Coverage",
+    rate: 85,
   },
   {
-    id: "service-tax",
-    name: "Service Tax",
-    rate: 10,
+    id: "medicare-80",
+    name: "Medicare Part B",
+    rate: 80,
   },
   {
-    id: "none",
-    name: "No Tax",
+    id: "medicaid-100",
+    name: "Medicaid",
+    rate: 100,
+  },
+  {
+    id: "self-pay",
+    name: "Self-Pay (No Insurance)",
     rate: 0,
-  },
-];
-
-export const invoiceClients: InvoiceToDetails[] = [
-  {
-    id: "bright-enterprises",
-    name: "Bright Enterprises",
-    email: "billing@brightenterprises.com",
-    addressLines: ["450 Park Avenue South", "New York, NY 10016", "United States"],
-    taxId: "US-EIN-84-2938475",
-  },
-  defaultInvoiceValues.to,
-  {
-    id: "northline-gmbh",
-    name: "Northline GmbH",
-    email: "ap@northline.de",
-    addressLines: ["Kastanienallee 32", "10435 Berlin", "Germany"],
-    taxId: "DE-VAT-219384756",
   },
 ];
 
@@ -159,23 +153,26 @@ export function getInvoiceSubtotal(invoice: InvoiceFormValues) {
 }
 
 export function getInvoiceTaxOption(invoice: InvoiceFormValues) {
-  return invoiceTaxOptions.find((taxOption) => taxOption.id === invoice.taxId) ?? invoiceTaxOptions[0];
+  return invoiceTaxOptions.find((option) => option.id === invoice.taxId) ?? invoiceTaxOptions[0];
 }
 
+// Amount covered by insurance.
 export function getInvoiceTax(invoice: InvoiceFormValues) {
-  const taxRate = getInvoiceTaxOption(invoice).rate;
-
-  return Math.max(getInvoiceSubtotal(invoice) - getInvoiceDiscount(invoice), 0) * (taxRate / 100);
+  const coverageRate = getInvoiceTaxOption(invoice).rate;
+  return getInvoiceSubtotal(invoice) * (coverageRate / 100);
 }
 
+// Copay paid by patient.
 export function getInvoiceDiscount(invoice: InvoiceFormValues) {
   const subtotal = getInvoiceSubtotal(invoice);
-  const discountValue = Number.isFinite(invoice.discountValue) ? invoice.discountValue : 0;
-  const discount = invoice.discountType === "percent" ? subtotal * (discountValue / 100) : discountValue;
+  const value = Number.isFinite(invoice.discountValue) ? invoice.discountValue : 0;
+  const copay = invoice.discountType === "percent" ? subtotal * (value / 100) : value;
+  const remainingAfterInsurance = Math.max(subtotal - getInvoiceTax(invoice), 0);
 
-  return Math.min(Math.max(discount, 0), subtotal);
+  return Math.min(Math.max(copay, 0), remainingAfterInsurance);
 }
 
+// Patient Balance Due = Total Charges - Insurance Coverage - Copay Paid.
 export function getInvoiceTotal(invoice: InvoiceFormValues) {
-  return Math.max(getInvoiceSubtotal(invoice) - getInvoiceDiscount(invoice), 0) + getInvoiceTax(invoice);
+  return Math.max(getInvoiceSubtotal(invoice) - getInvoiceTax(invoice) - getInvoiceDiscount(invoice), 0);
 }
