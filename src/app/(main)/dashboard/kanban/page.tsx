@@ -6,8 +6,8 @@ import { initialBoard } from "./_components/data";
 import { Kanban } from "./_components/kanban";
 
 export const metadata = createScreenMetadata({
-  title: "Kanban Board with shadcn/ui",
-  description: "Move tasks from idea to release and see what’s in development or testing on a Kanban board.",
+  title: "Triage Board",
+  description: "Track patients moving through Waiting, Triage, With doctor, Observation, and Discharged stages.",
   canonical: "/dashboard/kanban",
 });
 

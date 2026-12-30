@@ -20,7 +20,7 @@ export function FileManagerToolbar() {
   return (
     <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
       <InputGroup className="md:max-w-lg">
-        <InputGroupInput placeholder="Search files and folders..." aria-label="Search files and folders" />
+        <InputGroupInput placeholder="Search records, patients, or MRN..." aria-label="Search medical records" />
         <InputGroupAddon>
           <Search />
         </InputGroupAddon>
@@ -52,12 +52,11 @@ export function FileManagerToolbar() {
                 <DropdownMenuSubContent sideOffset={8}>
                   <DropdownMenuGroup>
                     <DropdownMenuRadioGroup value="all">
-                      <DropdownMenuRadioItem value="all">All types</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="archive">Archive</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="design">Design</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="document">Document</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="pdf">PDF</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="spreadsheet">Spreadsheet</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="all">All records</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="lab">Lab Report</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="imaging">Imaging</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="referral">Referral</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="consent">Consent Form</DropdownMenuRadioItem>
                     </DropdownMenuRadioGroup>
                   </DropdownMenuGroup>
                 </DropdownMenuSubContent>

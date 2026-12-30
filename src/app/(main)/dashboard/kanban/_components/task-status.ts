@@ -3,9 +3,9 @@ import { Circle, CircleCheck, CircleDashed, CircleDot, CircleEllipsis, type Luci
 import type { ColumnId } from "./types";
 
 export const statusIcons: Record<ColumnId, LucideIcon> = {
-  ideas: CircleDashed,
-  planned: Circle,
-  building: CircleDot,
-  qa: CircleEllipsis,
-  shipped: CircleCheck,
+  waiting: CircleDashed,
+  triage: Circle,
+  "with-doctor": CircleDot,
+  observation: CircleEllipsis,
+  discharged: CircleCheck,
 };

@@ -99,7 +99,7 @@ export function ChatProfileDetails({ contact, onClose }: ChatProfileDetailsProps
         <div className="flex flex-col gap-3 text-sm">
           <div className="flex items-center gap-2">
             <Building2 className="text-muted-foreground size-4 shrink-0" />
-            <span className="text-muted-foreground text-sm">Company</span>
+            <span className="text-muted-foreground text-sm">Department</span>
             <span className="ml-auto truncate text-sm">{contact.company}</span>
           </div>
           <div className="flex items-center gap-2">
@@ -109,14 +109,14 @@ export function ChatProfileDetails({ contact, onClose }: ChatProfileDetailsProps
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="text-muted-foreground size-4 shrink-0" />
-            <span className="text-muted-foreground text-sm">Stage</span>
+            <span className="text-muted-foreground text-sm">Status</span>
             <Badge variant="secondary" className="ml-auto">
               {contact.status}
             </Badge>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="text-muted-foreground size-4 shrink-0" />
-            <span className="text-muted-foreground text-sm">Qualified since</span>
+            <span className="text-muted-foreground text-sm">On shift since</span>
             <span className="ml-auto truncate text-sm">{contact.qualifiedAt}</span>
           </div>
           <div className="flex items-center gap-2">

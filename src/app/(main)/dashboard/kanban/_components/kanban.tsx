@@ -150,7 +150,7 @@ export function Kanban({ initialBoard }: KanbanProps) {
 
         <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center 2xl:justify-end">
           <InputGroup className="min-w-0 sm:w-64 2xl:w-48">
-            <InputGroupInput type="text" aria-label="Search tasks" placeholder="Search tasks" />
+            <InputGroupInput type="text" aria-label="Search patients" placeholder="Search patients" />
             <InputGroupAddon>
               <Search />
             </InputGroupAddon>
@@ -166,7 +166,7 @@ export function Kanban({ initialBoard }: KanbanProps) {
           <ButtonGroup className="w-full sm:w-fit">
             <Button className="flex-1 sm:flex-none">
               <Plus data-icon="inline-start" />
-              Add task
+              Add patient
             </Button>
             <ButtonGroupSeparator />
             <DropdownMenu>

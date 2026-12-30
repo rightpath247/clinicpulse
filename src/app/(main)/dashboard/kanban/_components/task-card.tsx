@@ -28,8 +28,8 @@ export function TaskCard({
   columnId?: ColumnId;
   isOverlay?: boolean;
 }) {
-  const isDone = columnId === "shipped";
-  const showBuildingDetails = columnId === "building" && typeof task.progress === "number";
+  const isDone = columnId === "discharged";
+  const showBuildingDetails = columnId === "with-doctor" && typeof task.progress === "number";
   const owner = task.owner;
   const PriorityIcon = priorityBadgeConfig[task.priority].icon;
 

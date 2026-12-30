@@ -17,6 +17,7 @@ import {
   ReceiptText,
   Server,
   ShieldCheck,
+  Stethoscope,
   UserRound,
   Users,
 } from "lucide-react";
@@ -124,6 +125,12 @@ export const sidebarItems: NavGroup[] = [
     id: 4,
     label: "Clinical",
     items: [
+      {
+        id: "clinical-workspace",
+        title: "Clinical Workspace",
+        url: "/dashboard/clinical",
+        icon: Stethoscope,
+      },
       {
         id: "patient-monitoring",
         title: "Patient Monitoring",

@@ -1,12 +1,11 @@
-export type ColumnId = "ideas" | "planned" | "building" | "qa" | "shipped";
+export type ColumnId = "waiting" | "triage" | "with-doctor" | "observation" | "discharged";
 
 export type Column = {
   id: ColumnId;
   title: string;
 };
 
-export type TaskTeam =
-  "Backend" | "Data" | "Design" | "Docs" | "Finance Ops" | "Platform" | "Product" | "QA" | "Security";
+export type TaskTeam = "Primary Care" | "Cardiology" | "Pediatrics" | "Internal Med" | "Orthopedics" | "Triage RN";
 
 export type TaskPriority = "High" | "Medium" | "Low";
 

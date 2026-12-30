@@ -51,7 +51,7 @@ export function ChatConversationList({ conversations, onSelectConversation, clas
             {isCollapsed ? <PanelRightClose /> : <PanelRightOpen />}
           </Button>
           <Separator orientation="vertical" className="mr-1.5 h-4 data-vertical:self-center" />
-          <h1 className="text-xl leading-none font-medium">Inbox</h1>
+          <h1 className="text-xl leading-none font-medium">Care Team</h1>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon-sm">
@@ -66,17 +66,21 @@ export function ChatConversationList({ conversations, onSelectConversation, clas
         <TabsList variant="line" className="w-full border-b px-0 **:data-[slot=tabs-trigger]:border-x-0">
           <TabsTrigger value="all">
             All
-            <span className="text-muted-foreground text-xs">(24)</span>
+            <span className="text-muted-foreground text-xs">({conversations.length})</span>
           </TabsTrigger>
           <TabsTrigger value="open">
-            Open
-            <span className="text-muted-foreground text-xs">(18)</span>
+            Unread
+            <span className="text-muted-foreground text-xs">
+              ({conversations.filter((c) => c.isUnread).length})
+            </span>
           </TabsTrigger>
           <TabsTrigger value="snoozed">
-            Snoozed
-            <span className="text-muted-foreground text-xs">(2)</span>
+            Pinned
+            <span className="text-muted-foreground text-xs">
+              ({conversations.filter((c) => c.group === "Pinned").length})
+            </span>
           </TabsTrigger>
-          <TabsTrigger value="closed">Closed</TabsTrigger>
+          <TabsTrigger value="closed">Resolved</TabsTrigger>
         </TabsList>
       </Tabs>
 

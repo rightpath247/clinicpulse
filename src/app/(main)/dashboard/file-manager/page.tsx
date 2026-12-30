@@ -13,8 +13,8 @@ import { FileManagerToolbar } from "./_components/file-manager-toolbar";
 import { FoldersSection } from "./_components/folders-section";
 
 export const metadata = createScreenMetadata({
-  title: "File Manager with shadcn/ui",
-  description: "See who owns each file, when it was last updated, and whether it’s shared with others.",
+  title: "Medical Records",
+  description: "Organize lab reports, imaging, referrals, and consent forms by patient.",
   canonical: "/dashboard/file-manager",
 });
 
@@ -30,17 +30,19 @@ export default async function Page({ searchParams }: PageProps) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col gap-1">
-          <h1 className="text-3xl leading-none tracking-tight">My files</h1>
-          <p className="text-muted-foreground text-sm">Organize, share, and find workspace files.</p>
+          <h1 className="text-3xl leading-none tracking-tight">Medical Records</h1>
+          <p className="text-muted-foreground text-sm">
+            Lab reports, imaging studies, referrals, and consent forms organized by patient.
+          </p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline">
             <FolderPlus data-icon="inline-start" />
-            New folder
+            New record folder
           </Button>
           <Button>
             <Upload data-icon="inline-start" />
-            Upload
+            Upload document
           </Button>
         </div>
       </div>
@@ -48,7 +50,7 @@ export default async function Page({ searchParams }: PageProps) {
       <FoldersSection folders={folders} />
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-lg font-medium">All files</h2>
+          <h2 className="text-lg font-medium">All records</h2>
           <ToggleGroup type="single" variant="outline" size="sm" spacing={0} value={activeView} aria-label="File view">
             <ToggleGroupItem value="grid" asChild>
               <Link href="?view=grid" prefetch={false} replace scroll={false}>

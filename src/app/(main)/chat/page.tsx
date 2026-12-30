@@ -4,8 +4,8 @@ import { Chat } from "./_components/chat";
 import { conversations } from "./_components/data";
 
 export const metadata = createScreenMetadata({
-  title: "Customer Support Chat with shadcn/ui",
-  description: "Read a customer’s conversation alongside their company details and draft a reply or an internal note.",
+  title: "Care Team Chat",
+  description: "Coordinate patient care across doctors, nurses, and front desk staff.",
   canonical: "/chat",
 });
 

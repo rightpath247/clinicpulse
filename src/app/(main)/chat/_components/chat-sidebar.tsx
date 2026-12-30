@@ -1,9 +1,7 @@
 "use client";
 
 import { EllipsisVertical, LogOut, Settings, UserRound } from "lucide-react";
-import { siFacebook, siInstagram, siWhatsapp } from "simple-icons";
 
-import { SimpleIcon } from "@/components/simple-icon";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -30,12 +28,6 @@ import {
 import { getInitials } from "@/lib/utils";
 
 import { channelItems, currentUser, navItems, viewItems } from "./data";
-
-const channelBrandIcons = {
-  whatsapp: siWhatsapp,
-  instagram: siInstagram,
-  facebook: siFacebook,
-} as const;
 
 export function ChatSidebar() {
   const { state } = useSidebar();
@@ -67,11 +59,7 @@ export function ChatSidebar() {
             {channelItems.map((item) => (
               <SidebarMenuItem key={item.id}>
                 <SidebarMenuButton className="[&_svg]:size-3.5" size="sm" isActive={item.isActive} tooltip={item.title}>
-                  {item.id in channelBrandIcons ? (
-                    <SimpleIcon icon={channelBrandIcons[item.id as keyof typeof channelBrandIcons]} />
-                  ) : (
-                    <item.icon />
-                  )}
+                  <item.icon />
                   <span className="font-medium">{item.title}</span>
                 </SidebarMenuButton>
                 {item.label && <SidebarMenuBadge className="font-medium">{item.label}</SidebarMenuBadge>}

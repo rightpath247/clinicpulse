@@ -7,8 +7,8 @@ import { formatMailDates } from "./_components/mail-dates";
 import { getMailLayout, MAIL_LAYOUT_COOKIE } from "./_components/mail-layout-config";
 
 export const metadata = createScreenMetadata({
-  title: "Email Inbox with shadcn/ui",
-  description: "An email inbox with pinned messages, a reading pane on desktop, and a full message view on mobile.",
+  title: "Referrals Inbox",
+  description: "Review specialist referrals, lab result notices, imaging reports, and prior authorization updates.",
   canonical: "/mail",
 });
 
